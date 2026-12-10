@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "parts": [
+    {
+      "id": "mcu",
+      "type": "mcu-board",
+      "x": 32,
+      "y": 32,
+      "attrs": {}
+    },
+    {
+      "id": "soil",
+      "type": "soil-moisture",
+      "x": 248,
+      "y": 24,
+      "attrs": {
+        "moisture": 20,
+        "threshold": 40
+      }
+    },
+    {
+      "id": "dht22",
+      "type": "dht22",
+      "x": 360,
+      "y": 24,
+      "attrs": {
+        "tempC": 28,
+        "humidity": 60
+      }
+    },
+    {
+      "id": "lcd",
+      "type": "lcd1602",
+      "x": 472,
+      "y": 24,
+      "attrs": {
+        "addr": "0x27"
+      }
+    },
+    {
+      "id": "servo",
+      "type": "servo",
+      "x": 248,
+      "y": 104,
+      "attrs": {
+        "angle": 0
+      }
+    },
+    {
+      "id": "led",
+      "type": "led",
+      "x": 360,
+      "y": 104,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "id": "btn",
+      "type": "pushbutton",
+      "x": 472,
+      "y": 104,
+      "attrs": {}
+    }
+  ],
+  "wires": [
+    {
+      "id": "wire-1",
+      "from": {
+        "partId": "mcu",
+        "pinId": "5V"
+      },
+      "to": {
+        "partId": "soil",
+        "pinId": "VCC"
+      }
+    },
+    {
+      "id": "wire-2",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GND"
+      },
+      "to": {
+        "partId": "soil",
+        "pinId": "GND"
+      }
+    },
+    {
+      "id": "wire-3",
+      "from": {
+        "partId": "mcu",
+        "pinId": "A0"
+      },
+      "to": {
+        "partId": "soil",
+        "pinId": "AO"
+      }
+    },
+    {
+      "id": "wire-4",
+      "from": {
+        "partId": "mcu",
+        "pinId": "D3"
+      },
+      "to": {
+        "partId": "soil",
+        "pinId": "DO"
+      }
+    },
+    {
+      "id": "wire-5",
+      "from": {
+        "partId": "mcu",
+        "pinId": "5V"
+      },
+      "to": {
+        "partId": "dht22",
+        "pinId": "VCC"
+      }
+    },
+    {
+      "id": "wire-6",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GND"
+      },
+      "to": {
+        "partId": "dht22",
+        "pinId": "GND"
+      }
+    },
+    {
+      "id": "wire-7",
+      "from": {
+        "partId": "mcu",
+        "pinId": "D4"
+      },
+      "to": {
+        "partId": "dht22",
+        "pinId": "SDA"
+      }
+    },
+    {
+      "id": "wire-8",
+      "from": {
+        "partId": "mcu",
+        "pinId": "5V"
+      },
+      "to": {
+        "partId": "lcd",
+        "pinId": "VCC"
+      }
+    },
+    {
+      "id": "wire-9",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GND"
+      },
+      "to": {
+        "partId": "lcd",
+        "pinId": "GND"
+      }
+    },
+    {
+      "id": "wire-10",
+      "from": {
+        "partId": "mcu",
+        "pinId": "A4"
+      },
+      "to": {
+        "partId": "lcd",
+        "pinId": "SDA"
+      }
+    },
+    {
+      "id": "wire-11",
+      "from": {
+        "partId": "mcu",
+        "pinId": "A5"
+      },
+      "to": {
+        "partId": "lcd",
+        "pinId": "SCL"
+      }
+    },
+    {
+      "id": "wire-12",
+      "from": {
+        "partId": "mcu",
+        "pinId": "D9"
+      },
+      "to": {
+        "partId": "servo",
+        "pinId": "PWM"
+      }
+    },
+    {
+      "id": "wire-13",
+      "from": {
+        "partId": "mcu",
+        "pinId": "5V"
+      },
+      "to": {
+        "partId": "servo",
+        "pinId": "V+"
+      }
+    },
+    {
+      "id": "wire-14",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GND"
+      },
+      "to": {
+        "partId": "servo",
+        "pinId": "GND"
+      }
+    },
+    {
+      "id": "wire-15",
+      "from": {
+        "partId": "mcu",
+        "pinId": "D7"
+      },
+      "to": {
+        "partId": "led",
+        "pinId": "A"
+      }
+    },
+    {
+      "id": "wire-16",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GND"
+      },
+      "to": {
+        "partId": "led",
+        "pinId": "C"
+      }
+    },
+    {
+      "id": "wire-17",
+      "from": {
+        "partId": "mcu",
+        "pinId": "D2"
+      },
+      "to": {
+        "partId": "btn",
+        "pinId": "1"
+      }
+    },
+    {
+      "id": "wire-18",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GND"
+      },
+      "to": {
+        "partId": "btn",
+        "pinId": "2"
+      }
+    }
+  ]
+}

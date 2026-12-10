@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "parts": [
+    {
+      "id": "mcu",
+      "type": "mcu-board",
+      "x": 32,
+      "y": 32,
+      "attrs": {}
+    },
+    {
+      "id": "mpu",
+      "type": "mpu6050",
+      "x": 248,
+      "y": 24,
+      "attrs": {
+        "pitch": 0,
+        "roll": 0,
+        "gyroZ": 0,
+        "addr": "0x68"
+      }
+    },
+    {
+      "id": "hcsr04",
+      "type": "hcsr04",
+      "x": 360,
+      "y": 24,
+      "attrs": {
+        "distanceCm": 50
+      }
+    },
+    {
+      "id": "pot",
+      "type": "potentiometer",
+      "x": 472,
+      "y": 24,
+      "attrs": {
+        "value": 512
+      }
+    },
+    {
+      "id": "oled",
+      "type": "ssd1306",
+      "x": 248,
+      "y": 104,
+      "attrs": {
+        "addr": "0x3C"
+      }
+    },
+    {
+      "id": "buzzer",
+      "type": "buzzer",
+      "x": 360,
+      "y": 104,
+      "attrs": {}
+    },
+    {
+      "id": "led",
+      "type": "led",
+      "x": 472,
+      "y": 104,
+      "attrs": {
+        "color": "red"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "wire-1",
+      "from": {
+        "partId": "mcu",
+        "pinId": "3V3"
+      },
+      "to": {
+        "partId": "mpu",
+        "pinId": "VCC"
+      }
+    },
+    {
+      "id": "wire-2",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GND"
+      },
+      "to": {
+        "partId": "mpu",
+        "pinId": "GND"
+      }
+    },
+    {
+      "id": "wire-3",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GPIO9"
+      },
+      "to": {
+        "partId": "mpu",
+        "pinId": "SCL"
+      }
+    },
+    {
+      "id": "wire-4",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GPIO8"
+      },
+      "to": {
+        "partId": "mpu",
+        "pinId": "SDA"
+      }
+    },
+    {
+      "id": "wire-5",
+      "from": {
+        "partId": "mcu",
+        "pinId": "5V"
+      },
+      "to": {
+        "partId": "hcsr04",
+        "pinId": "VCC"
+      }
+    },
+    {
+      "id": "wire-6",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GND"
+      },
+      "to": {
+        "partId": "hcsr04",
+        "pinId": "GND"
+      }
+    },
+    {
+      "id": "wire-7",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GPIO16"
+      },
+      "to": {
+        "partId": "hcsr04",
+        "pinId": "TRIG"
+      }
+    },
+    {
+      "id": "wire-8",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GPIO17"
+      },
+      "to": {
+        "partId": "hcsr04",
+        "pinId": "ECHO"
+      }
+    },
+    {
+      "id": "wire-9",
+      "from": {
+        "partId": "mcu",
+        "pinId": "3V3"
+      },
+      "to": {
+        "partId": "pot",
+        "pinId": "VCC"
+      }
+    },
+    {
+      "id": "wire-10",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GPIO1"
+      },
+      "to": {
+        "partId": "pot",
+        "pinId": "SIG"
+      }
+    },
+    {
+      "id": "wire-11",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GND"
+      },
+      "to": {
+        "partId": "pot",
+        "pinId": "GND"
+      }
+    },
+    {
+      "id": "wire-12",
+      "from": {
+        "partId": "mcu",
+        "pinId": "3V3"
+      },
+      "to": {
+        "partId": "oled",
+        "pinId": "VCC"
+      }
+    },
+    {
+      "id": "wire-13",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GND"
+      },
+      "to": {
+        "partId": "oled",
+        "pinId": "GND"
+      }
+    },
+    {
+      "id": "wire-14",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GPIO8"
+      },
+      "to": {
+        "partId": "oled",
+        "pinId": "SDA"
+      }
+    },
+    {
+      "id": "wire-15",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GPIO9"
+      },
+      "to": {
+        "partId": "oled",
+        "pinId": "SCL"
+      }
+    },
+    {
+      "id": "wire-16",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GPIO4"
+      },
+      "to": {
+        "partId": "buzzer",
+        "pinId": "POS"
+      }
+    },
+    {
+      "id": "wire-17",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GND"
+      },
+      "to": {
+        "partId": "buzzer",
+        "pinId": "NEG"
+      }
+    },
+    {
+      "id": "wire-18",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GPIO2"
+      },
+      "to": {
+        "partId": "led",
+        "pinId": "A"
+      }
+    },
+    {
+      "id": "wire-19",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GND"
+      },
+      "to": {
+        "partId": "led",
+        "pinId": "C"
+      }
+    }
+  ]
+}

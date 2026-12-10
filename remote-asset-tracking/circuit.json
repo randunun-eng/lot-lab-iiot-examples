@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "parts": [
+    {
+      "id": "mcu",
+      "type": "mcu-board",
+      "x": 32,
+      "y": 32,
+      "attrs": {}
+    },
+    {
+      "id": "oled",
+      "type": "ssd1306",
+      "x": 248,
+      "y": 24,
+      "attrs": {
+        "addr": "0x3C"
+      }
+    },
+    {
+      "id": "led",
+      "type": "led",
+      "x": 248,
+      "y": 104,
+      "attrs": {
+        "color": "green"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "wire-1",
+      "from": {
+        "partId": "mcu",
+        "pinId": "3V3"
+      },
+      "to": {
+        "partId": "oled",
+        "pinId": "VCC"
+      }
+    },
+    {
+      "id": "wire-2",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GND"
+      },
+      "to": {
+        "partId": "oled",
+        "pinId": "GND"
+      }
+    },
+    {
+      "id": "wire-3",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GPIO4"
+      },
+      "to": {
+        "partId": "oled",
+        "pinId": "SDA"
+      }
+    },
+    {
+      "id": "wire-4",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GPIO5"
+      },
+      "to": {
+        "partId": "oled",
+        "pinId": "SCL"
+      }
+    },
+    {
+      "id": "wire-5",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GPIO8"
+      },
+      "to": {
+        "partId": "led",
+        "pinId": "A"
+      }
+    },
+    {
+      "id": "wire-6",
+      "from": {
+        "partId": "mcu",
+        "pinId": "GND"
+      },
+      "to": {
+        "partId": "led",
+        "pinId": "C"
+      }
+    }
+  ]
+}
